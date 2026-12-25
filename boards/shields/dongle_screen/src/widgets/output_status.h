@@ -10,11 +10,10 @@
 #include <zephyr/kernel.h>
 
 // output_status.h
-struct zmk_widget_output_status
-{
+struct zmk_widget_output_status {
     lv_obj_t *obj;
     lv_obj_t *transport_label;
-    lv_obj_t *ble_label;
+    // lv_obj_t *ble_label;
     sys_snode_t node;
 };
 

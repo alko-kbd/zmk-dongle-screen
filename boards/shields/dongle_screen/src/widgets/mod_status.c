@@ -5,10 +5,9 @@
 #include "mod_status.h"
 #include <fonts.h> // <-- Wichtig für LV_FONT_DECLARE
 
-LOG_MODULE_DECLARE(zmk, CONFIG_ZMK_LOG_LEVEL);
+LOG_MODULE_DECLARE(dongle_screen, CONFIG_ZMK_LOG_LEVEL);
 
-static void update_mod_status(struct zmk_widget_mod_status *widget)
-{
+static void update_mod_status(struct zmk_widget_mod_status *widget) {
     uint8_t mods = zmk_hid_get_keyboard_report()->body.modifiers;
     char text[32] = "";
     int idx = 0;
@@ -33,8 +32,7 @@ static void update_mod_status(struct zmk_widget_mod_status *widget)
         syms[n++] = "󰘳"; // U+F0633
 #endif
 
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         if (i > 0)
             idx += snprintf(&text[idx], sizeof(text) - idx, " ");
         idx += snprintf(&text[idx], sizeof(text) - idx, "%s", syms[i]);
@@ -43,16 +41,14 @@ static void update_mod_status(struct zmk_widget_mod_status *widget)
     lv_label_set_text(widget->label, idx ? text : "");
 }
 
-static void mod_status_timer_cb(struct k_timer *timer)
-{
+static void mod_status_timer_cb(struct k_timer *timer) {
     struct zmk_widget_mod_status *widget = k_timer_user_data_get(timer);
     update_mod_status(widget);
 }
 
 static struct k_timer mod_status_timer;
 
-int zmk_widget_mod_status_init(struct zmk_widget_mod_status *widget, lv_obj_t *parent)
-{
+int zmk_widget_mod_status_init(struct zmk_widget_mod_status *widget, lv_obj_t *parent) {
     widget->obj = lv_obj_create(parent);
     lv_obj_set_size(widget->obj, 180, 40);
 
@@ -68,7 +64,4 @@ int zmk_widget_mod_status_init(struct zmk_widget_mod_status *widget, lv_obj_t *p
     return 0;
 }
 
-lv_obj_t *zmk_widget_mod_status_obj(struct zmk_widget_mod_status *widget)
-{
-    return widget->obj;
-}
+lv_obj_t *zmk_widget_mod_status_obj(struct zmk_widget_mod_status *widget) { return widget->obj; }
