@@ -1,5 +1,22 @@
 # ZMK Dongle Screen YADS (Yet another Dongle Screen)
 
+**About this fork**
+
+- Based on [zmk-dongle-screen](https://github.com/janpfischer/zmk-dongle-screen) (YADS)
+- Another layout of top widgets: output status and WPS is one line
+- Multiline layer widget
+- HID indicators widget (CAPS, NUML, SCRL)
+- Changed [pinout of nice!nano](docs/nice_nano_wire_guide.md)
+- 3D-files for vertical 1.69" TFT screen
+
+**Extra confuguration options**
+
+| `CONFIG_DONGLE_SCREEN_HID_ACTIVE` | bool | y | If the HID Indicators Widget should be active or not. |
+
+New features used on [Cornedeon Pointer](https://github.com/alko-kbd/zmk-cornedeon-pointer)
+
+![Sample Screen with vertical orientation](docs/images/yads_1_69.jpg)
+
 This project provides a Zephyr module for a dongle display shield based on the ST7789V display and the Seeeduino XAIO BLE microcontroller and the LVGL graphics library.  
 The display can take advantage of a ambient light sensor to dim and brighten the display automatically.  
 It offers various widgets for current output, displaying layer, mod, WPM, and battery status, as well as brightness adjustments via keyboard, automatic dimming after inactivity, and a customizable status screen for ZMK-based keyboards.
@@ -85,7 +102,7 @@ This module provides several widgets to visualize the current state of your ZMK-
   Automatically turns off or dims the display after a configurable period of inactivity (no keystrokes). It automatically turns on when the first keystroke is detected again.  
   The idle timeout can be set in seconds. If set to `0`, the display will never dim or turn off automatically.  
   When the idle timeout is reached, the display brightness will be set to 0.  
-  When activity resumes, the brightness will be restored to the last value (up to `DONGLE_SCREEN_MAX_BRIGHTNESS`).  
+  When activity resumes, the brightness will be restored to the last value (up to `DONGLE_SCREEN_MAX_BRIGHTNESS`).
 
 ## Installation
 
@@ -118,7 +135,7 @@ To follow the development please refer to: <https://github.com/janpfischer/zmk-d
    ```
 
    Note: If you want to pin the release of `zmk-dongle-screen` or `zmk` in general you can update the `revision` to use a tag or commit SHA.
-  
+
    Example for using `zmk-dongle-screen` version 0.0.1:
 
    ```yaml
@@ -182,31 +199,31 @@ include:
 
 ## Configuration Options
 
-| Name                                                           | Type | Default                        | Description                                                                                                                                                                                                                                  |
-| -------------------------------------------------------------- | ---- | ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `CONFIG_DONGLE_SCREEN_HORIZONTAL`                              | bool | y                              | Orientation of the screen. By default, it is horizontal (laying on the side).                                                                                                                                                                |
-| `CONFIG_DONGLE_SCREEN_FLIPPED`                                 | bool | n                              | Should the screen orientation be flipped in horizontal or vertical orientation?                                                                                                                                                              |
-| `CONFIG_DONGLE_SCREEN_SYSTEM_ICON`                             | int  | 0                              | The icon to display when the 'LGUI'/'RGUI' is pressed. (0: macOS, 1: Linux, 2: Windows)                                                                                                                                                      |
-| `CONFIG_DONGLE_SCREEN_AMBIENT_LIGHT`                           | bool | n                              | If enabled, the ambient light sensor will be used to automatically adjust screen brightness.                                                                                                                                                 |
-| `CONFIG_DONGLE_SCREEN_AMBIENT_LIGHT_EVALUATION_INTERVAL_MS`    | int  | 1000                           | The interval how often the ambient light level should be evaluated.                                                                                                                                                                          |
-| `CONFIG_DONGLE_SCREEN_AMBIENT_LIGHT_MIN_RAW_VALUE`             | int  | 0                              | Depending on the position and if the sensor is behind transparent plastic or not the sensor readings can be vary. Behind plastic the default value is proven good. If your ambient light changes are not too reactive you might change this. |
-| `CONFIG_DONGLE_SCREEN_AMBIENT_LIGHT_MAX_RAW_VALUE`             | int  | 100                            | Depending on the position and if the sensor is behind transparent plastic or not the sensor readings can be vary. Behind plastic the default value is proven good. If your ambient light changes are not too reactive you might change this. |
-| `CONFIG_DONGLE_SCREEN_IDLE_TIMEOUT_S`                          | int  | 600                            | Screen idle timeout in seconds (0 = never off). Time in seconds after which the screen turns off when idle.                                                                                                                                  |
-| `CONFIG_DONGLE_SCREEN_MAX_BRIGHTNESS`                          | int  | 80                             | Maximum screen brightness (1-100). This is the brightness used when the dongle is powered on and the maximum used by the dimmer.                                                                                                             |
-| `CONFIG_DONGLE_SCREEN_MIN_BRIGHTNESS`                          | int  | 1                              | Minimum screen brightness (1-99). This is the brightness used as a minimum value for brightness adjustments with the modifier keys and the ambient light sensor.                                                                             |
-| `CONFIG_DONGLE_SCREEN_DEFAULT_BRIGHTNESS`                      | int  | `DONGLE_SCREEN_MAX_BRIGHTNESS` | The initial brightness level for the screen backlight. This value is used at startup and when the screen is turned on. It is defaulted to the MAX brightness but can be overridden. Must be between MIN and MAX brightness values.           |
-| `CONFIG_DONGLE_SCREEN_BRIGHTNESS_MODIFIER`                     | int  | 0                              | The modifier to start the dongle with. Useful if you found a modifier comfortable for you. Espacially for ambient light. Otherwise no need to change.                                                                                        |
-| `CONFIG_DONGLE_SCREEN_TOGGLE_KEYCODE`                          | int  | 113                            | Keycode that toggles the screen off and on (default: F22).                                                                                                                                                                                   |
-| `CONFIG_DONGLE_SCREEN_BRIGHTNESS_KEYBOARD_CONTROL`             | bool | y                              | Allows controlling the screen brightness via keyboard (e.g., F23/F24).                                                                                                                                                                       |
-| `CONFIG_DONGLE_SCREEN_BRIGHTNESS_UP_KEYCODE`                   | int  | 115                            | Keycode for increasing screen brightness (default: F24).                                                                                                                                                                                     |
-| `CONFIG_DONGLE_SCREEN_BRIGHTNESS_DOWN_KEYCODE`                 | int  | 114                            | Keycode for decreasing screen brightness (default: F23).                                                                                                                                                                                     |
-| `CONFIG_DONGLE_SCREEN_BRIGHTNESS_STEP`                         | int  | 10                             | Step for brightness adjustment with keyboard. How much brightness (range MIN_BRIGHTNESS to MAX_BRIGHTNESS) should be applied per keystroke.                                                                                                  |
-| `CONFIG_DONGLE_SCREEN_WPM_ACTIVE`                              | bool | y                              | If the WPM Widget should be active or not.                                                                                                                                                                                                   |
-| `CONFIG_DONGLE_SCREEN_MODIFIER_ACTIVE`                         | bool | y                              | If the Modifier Widget should be active or not.                                                                                                                                                                                              |
-| `CONFIG_DONGLE_SCREEN_LAYER_ACTIVE`                            | bool | y                              | If the Layer Widget should be active or not.                                                                                                                                                                                                 |
-| `CONFIG_DONGLE_SCREEN_OUTPUT_ACTIVE`                           | bool | y                              | If the Output Widget should be active or not.                                                                                                                                                                                                |
-| `CONFIG_DONGLE_SCREEN_BATTERY_ACTIVE`                          | bool | y                              | If the Battery Widget should be active or not.                                                                                                                                                                                               |
-| `CONFIG_DONGLE_SCREEN_AMBIENT_LIGHT_TEST`                      | bool | n                              | If enabled, the ambient light sensor will be mocked to adjust screen brightness.                                                                                                                                                             |
+| Name                                                        | Type | Default                        | Description                                                                                                                                                                                                                                  |
+| ----------------------------------------------------------- | ---- | ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `CONFIG_DONGLE_SCREEN_HORIZONTAL`                           | bool | y                              | Orientation of the screen. By default, it is horizontal (laying on the side).                                                                                                                                                                |
+| `CONFIG_DONGLE_SCREEN_FLIPPED`                              | bool | n                              | Should the screen orientation be flipped in horizontal or vertical orientation?                                                                                                                                                              |
+| `CONFIG_DONGLE_SCREEN_SYSTEM_ICON`                          | int  | 0                              | The icon to display when the 'LGUI'/'RGUI' is pressed. (0: macOS, 1: Linux, 2: Windows)                                                                                                                                                      |
+| `CONFIG_DONGLE_SCREEN_AMBIENT_LIGHT`                        | bool | n                              | If enabled, the ambient light sensor will be used to automatically adjust screen brightness.                                                                                                                                                 |
+| `CONFIG_DONGLE_SCREEN_AMBIENT_LIGHT_EVALUATION_INTERVAL_MS` | int  | 1000                           | The interval how often the ambient light level should be evaluated.                                                                                                                                                                          |
+| `CONFIG_DONGLE_SCREEN_AMBIENT_LIGHT_MIN_RAW_VALUE`          | int  | 0                              | Depending on the position and if the sensor is behind transparent plastic or not the sensor readings can be vary. Behind plastic the default value is proven good. If your ambient light changes are not too reactive you might change this. |
+| `CONFIG_DONGLE_SCREEN_AMBIENT_LIGHT_MAX_RAW_VALUE`          | int  | 100                            | Depending on the position and if the sensor is behind transparent plastic or not the sensor readings can be vary. Behind plastic the default value is proven good. If your ambient light changes are not too reactive you might change this. |
+| `CONFIG_DONGLE_SCREEN_IDLE_TIMEOUT_S`                       | int  | 600                            | Screen idle timeout in seconds (0 = never off). Time in seconds after which the screen turns off when idle.                                                                                                                                  |
+| `CONFIG_DONGLE_SCREEN_MAX_BRIGHTNESS`                       | int  | 80                             | Maximum screen brightness (1-100). This is the brightness used when the dongle is powered on and the maximum used by the dimmer.                                                                                                             |
+| `CONFIG_DONGLE_SCREEN_MIN_BRIGHTNESS`                       | int  | 1                              | Minimum screen brightness (1-99). This is the brightness used as a minimum value for brightness adjustments with the modifier keys and the ambient light sensor.                                                                             |
+| `CONFIG_DONGLE_SCREEN_DEFAULT_BRIGHTNESS`                   | int  | `DONGLE_SCREEN_MAX_BRIGHTNESS` | The initial brightness level for the screen backlight. This value is used at startup and when the screen is turned on. It is defaulted to the MAX brightness but can be overridden. Must be between MIN and MAX brightness values.           |
+| `CONFIG_DONGLE_SCREEN_BRIGHTNESS_MODIFIER`                  | int  | 0                              | The modifier to start the dongle with. Useful if you found a modifier comfortable for you. Espacially for ambient light. Otherwise no need to change.                                                                                        |
+| `CONFIG_DONGLE_SCREEN_TOGGLE_KEYCODE`                       | int  | 113                            | Keycode that toggles the screen off and on (default: F22).                                                                                                                                                                                   |
+| `CONFIG_DONGLE_SCREEN_BRIGHTNESS_KEYBOARD_CONTROL`          | bool | y                              | Allows controlling the screen brightness via keyboard (e.g., F23/F24).                                                                                                                                                                       |
+| `CONFIG_DONGLE_SCREEN_BRIGHTNESS_UP_KEYCODE`                | int  | 115                            | Keycode for increasing screen brightness (default: F24).                                                                                                                                                                                     |
+| `CONFIG_DONGLE_SCREEN_BRIGHTNESS_DOWN_KEYCODE`              | int  | 114                            | Keycode for decreasing screen brightness (default: F23).                                                                                                                                                                                     |
+| `CONFIG_DONGLE_SCREEN_BRIGHTNESS_STEP`                      | int  | 10                             | Step for brightness adjustment with keyboard. How much brightness (range MIN_BRIGHTNESS to MAX_BRIGHTNESS) should be applied per keystroke.                                                                                                  |
+| `CONFIG_DONGLE_SCREEN_WPM_ACTIVE`                           | bool | y                              | If the WPM Widget should be active or not.                                                                                                                                                                                                   |
+| `CONFIG_DONGLE_SCREEN_MODIFIER_ACTIVE`                      | bool | y                              | If the Modifier Widget should be active or not.                                                                                                                                                                                              |
+| `CONFIG_DONGLE_SCREEN_LAYER_ACTIVE`                         | bool | y                              | If the Layer Widget should be active or not.                                                                                                                                                                                                 |
+| `CONFIG_DONGLE_SCREEN_OUTPUT_ACTIVE`                        | bool | y                              | If the Output Widget should be active or not.                                                                                                                                                                                                |
+| `CONFIG_DONGLE_SCREEN_BATTERY_ACTIVE`                       | bool | y                              | If the Battery Widget should be active or not.                                                                                                                                                                                               |
+| `CONFIG_DONGLE_SCREEN_AMBIENT_LIGHT_TEST`                   | bool | n                              | If enabled, the ambient light sensor will be mocked to adjust screen brightness.                                                                                                                                                             |
 
 ## Example Configuration (`prj.conf`)
 
@@ -248,13 +265,13 @@ If the dongle has already been paired with both keyboard halves and the battery 
 To achieve this, an appropriate configuration for the specific microcontroller must be added to the `build.yaml` in order to generate a `settings_reset-[microcontroller-name]-zmk.uf2` image. This image enables the complete removal of all stored pairing data from the dongle.
 
 ```yaml
-  include:
+include:
 ...
-  - board: seeeduino_xiao_ble
-    shield: settings_reset
+- board: seeeduino_xiao_ble
+  shield: settings_reset
 
-  - board: nice_nano_v2
-    shield: settings_reset
+- board: nice_nano_v2
+  shield: settings_reset
 ...
 ```
 
